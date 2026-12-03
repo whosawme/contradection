@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- No Referer to third parties: Hugging Face's CDN answers model requests
+         referred from *.workers.dev with a 404 and no CORS header. -->
+    <meta name="referrer" content="no-referrer">
     <title>contradection</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }

@@ -12,6 +12,9 @@ modules in Node. See README.MD for the methods and their calibration.
   `FULL=0` to refresh the held-out table in README.MD.
 - `src/extract.js` (clauses, mentions, attributes, pronouns),
   `src/graph.js` (method 1), `src/align.js` (method 2), `src/app.js` (page).
+- `index.html` sets `<meta name="referrer" content="no-referrer">`. Keep it:
+  Hugging Face's CDN rejects model downloads whose Referer is a
+  `*.workers.dev` page (404, no CORS header), which breaks the Worker copy.
 - The model must match the weights: `W.model`, `W.dtype` and `W.pooling`
   in the weights file drive both the page and the CLI.
 
