@@ -30,11 +30,11 @@ page changes.
 
 <!-- #ship-project:begin -->
 ## Shipping #ship-project
-Last verified: 2026-12-03 (by ship-project)
+Last verified: 2026-12-04 (by ship-project)
 
 - Ship with `ship-project` (aliases `ship`, `ship project`, `ship-proj`, `shipproj`, `shipproject`). Never deploy by hand.
 - Entrypoint: `./scripts/ship` (scripts/ship). Preflight: clean tree, `git fetch origin`, HEAD rebased onto `origin/main`.
-- Deploy markers: wrangler.jsonc
+- Deploy markers: netlify.toml wrangler.jsonc
 - What the entrypoint does, in its own words:
 
   ```text
