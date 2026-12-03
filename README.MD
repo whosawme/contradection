@@ -110,6 +110,15 @@ The page is static: serve the repo root and open `index.html`. The model
 (Xenova/bge-small-en-v1.5, q8, ~34 MB) downloads once from Hugging Face and
 is cached by the browser; compromise and transformers.js load from jsDelivr.
 
+## Citation
+
+The approach was first presented in:
+
+> Houssami, R. (2017). *Contradection: Detecting Contradictions in Text*.
+> Poster, GW Research Days, Center for Intelligent Systems Research, The
+> George Washington University.
+> https://scholarspace.library.gwu.edu/work/9593tv55w
+
 ## Original design notes (Python pipeline)
 
 The first write-up of the method, kept for reference. It describes a spaCy and
