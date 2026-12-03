@@ -20,6 +20,9 @@ modules in Node. See README.MD for the methods and their calibration.
 
 Verify with `npm test` (downloads the model on first run). Last verified: 2026-12-03.
 
+contradection.com is a Netlify site that builds on push to `main`;
+`netlify.toml` copies `index.html` and `src/` to `dist/` and publishes that.
+
 The page is also mirrored on loopstream.ai at `/contradection/`
 (loopstream repo: `contradection/` and `public/contradection/`, copies of
 `index.html` and the browser files in `src/`). Re-copy them there when the

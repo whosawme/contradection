@@ -7,7 +7,7 @@ a method for detecting contradictions in text, by,,
 all scored with an embedding model. The web page runs both methods below in
 the browser; `cli.mjs` runs them in Node.
 
-**Live:** [loopstream.ai/contradection](https://loopstream.ai/contradection/) · the same page deploys to its own Cloudflare Worker with `scripts/ship`.
+**Live:** [contradection.com](https://contradection.com) · [loopstream.ai/contradection](https://loopstream.ai/contradection/) · the same page also deploys to its own Cloudflare Worker with `scripts/ship`.
 
 ## Methods
 

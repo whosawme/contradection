@@ -1,0 +1,6 @@
+# contradection.com (Netlify, builds on push to main). Publishes only the
+# static page: index.html and the browser modules in src/, copied to dist/.
+# The same files deploy to the Cloudflare Worker via scripts/ship.
+[build]
+  command = "rm -rf dist && mkdir dist && cp index.html dist/ && cp -R src dist/src"
+  publish = "dist"

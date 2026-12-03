@@ -16,3 +16,5 @@ wrangler.jsonc
 *.md
 *.MD
 .DS_Store
+dist/
+netlify.toml
