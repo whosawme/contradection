@@ -1,0 +1,11 @@
+// Cloudflare Worker "contradection": the page as static assets, no Worker code.
+// Deployed only by scripts/ship (via ship-project), from a `git archive` of
+// HEAD, so only committed files are uploaded. .assetsignore keeps tooling out.
+{
+  "name": "contradection",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash"
+  }
+}

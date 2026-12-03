@@ -1,0 +1,18 @@
+# Paths excluded from the static-assets deploy (wrangler reads this from the
+# assets directory, the repo root). Only index.html and src/ are site content.
+.git/
+.gitignore
+.assetsignore
+.claude/
+.wrangler/
+node_modules/
+training/
+test/
+scripts/
+cli.mjs
+package.json
+package-lock.json
+wrangler.jsonc
+*.md
+*.MD
+.DS_Store

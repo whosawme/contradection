@@ -1,0 +1,17 @@
+{
+  "name": "contradection",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Embedding-based contradiction detection: an object:attribute graph and claim alignment",
+  "type": "commonjs",
+  "scripts": {
+    "cli": "node cli.mjs",
+    "test": "node --test test/*.test.mjs",
+    "train": "node training/train.mjs"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "3.0.2",
+    "compromise": "14.14.4",
+    "wrangler": "4.61.1"
+  }
+}

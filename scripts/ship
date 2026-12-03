@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# scripts/ship — deploy the contradection page: static assets on the Cloudflare
+# Worker "contradection" (wrangler.jsonc). Run via ship-project, which does the
+# preflight (clean tree, rebased on origin/main) first. In order:
+#   1. verify   `npm ci` if node_modules is missing; `wrangler whoami` shows a
+#               login; `npm test` passes (both methods end to end on the
+#               samples, real embedding model); HEAD is exported with
+#               `git archive` to a temp stage so only committed files ship;
+#               and `wrangler deploy --dry-run` succeeds from the stage.
+#   2. migrate  nothing: static assets only.
+#   3. deploy   `wrangler deploy` from the stage.
+#   4. push     `git push origin HEAD:main`, so origin/main records what is live.
+#   5. check    GET <workers.dev URL from the deploy>/ is byte-identical to the
+#               staged index.html, retried up to ~90s; --no-wait = one attempt.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+WAIT=1; [ "${1:-}" = "--no-wait" ] && WAIT=0
+log() { printf '[ship] %s\n' "$*"; }
+WR="$PWD/node_modules/.bin/wrangler"
+
+log "verify: dependencies"
+[ -x "$WR" ] || npm ci --no-audit --no-fund
+log "verify: wrangler login"
+"$WR" whoami >/dev/null 2>&1 || { echo "not logged in to Cloudflare: run npx wrangler login" >&2; exit 1; }
+log "verify: npm test"
+npm test
+SHA=$(git rev-parse --short HEAD)
+STAGE=$(mktemp -d "${TMPDIR:-/tmp}/contradection-ship.XXXXXX")
+trap 'rm -rf "$STAGE"' EXIT
+log "verify: staging HEAD ($SHA) with git archive"
+git archive HEAD | tar -x -C "$STAGE"
+for f in index.html src/app.js src/opposition-weights.js wrangler.jsonc .assetsignore; do
+  [ -e "$STAGE/$f" ] || { echo "stage is missing $f" >&2; exit 1; }
+done
+log "verify: wrangler deploy --dry-run from the stage"
+(cd "$STAGE" && "$WR" deploy --dry-run --config wrangler.jsonc >/dev/null)
+
+log "migrate: nothing to do (static assets only)"
+
+log "deploy: wrangler deploy (Worker 'contradection', assets = committed tree @ $SHA)"
+OUT=$(cd "$STAGE" && "$WR" deploy --config wrangler.jsonc 2>&1) || { echo "$OUT"; exit 1; }
+echo "$OUT"
+URL=$(printf '%s\n' "$OUT" | grep -Eo 'https://[a-z0-9.-]+\.workers\.dev' | head -1)
+[ -n "$URL" ] || { echo "could not find the workers.dev URL in the deploy output" >&2; exit 1; }
+
+log "push: git push origin HEAD:main ($SHA)"
+git push origin HEAD:main
+
+log "check: $URL/ must serve the staged index.html"
+for i in $(seq 1 $([ $WAIT = 1 ] && echo 18 || echo 1)); do
+  if curl -fsSL "$URL/" | cmp -s - "$STAGE/index.html"; then
+    log "check ok: $URL/ serves index.html @ $SHA"; exit 0
+  fi
+  [ $WAIT = 1 ] && sleep 5
+done
+echo "check failed: $URL/ does not serve the staged index.html" >&2
+exit 1
