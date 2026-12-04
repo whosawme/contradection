@@ -51,7 +51,9 @@
     // ("said [that] he was miserable") is a separate claim with its own subject.
     const SPEECH = new Set(['said', 'says', 'say', 'claimed', 'claims', 'claim', 'told', 'tells', 'stated', 'states', 'reported', 'reports',
         'insisted', 'insists', 'admitted', 'admits', 'noted', 'notes', 'added', 'adds', 'explained', 'explains', 'argued', 'argues',
-        'believed', 'believes', 'think', 'thinks', 'thought', 'knew', 'knows', 'swore', 'swears', 'confirmed', 'confirms', 'denied', 'mentioned', 'wrote', 'writes', 'announced']);
+        'believed', 'believes', 'think', 'thinks', 'thought', 'knew', 'knows', 'swore', 'swears', 'confirmed', 'confirms', 'denied', 'mentioned', 'wrote', 'writes', 'announced',
+        'insist', 'admit', 'argue', 'believe', 'know', 'swear', 'confirm', 'deny', 'denies', 'complain', 'complains', 'complained',
+        'warn', 'warns', 'warned', 'agree', 'agrees', 'agreed', 'maintain', 'maintains', 'maintained', 'report', 'state', 'note']);
     // Subordinators open a dependent clause whose words are not the claim's
     // own ("The vault was locked when we checked").
     const SUBORD = new Set(['when', 'if', 'after', 'before', 'until', 'unless', 'where', 'which', 'who', 'whom', 'whose', 'whenever', 'once', 'as']);
@@ -59,6 +61,7 @@
     // Time nouns are when, not what: never attributes or aligned words.
     const TIME_WORDS = new Set(['morning', 'afternoon', 'evening', 'night', 'day', 'week', 'month', 'year', 'summer', 'winter', 'spring', 'autumn',
         'fall', 'weekend', 'hour', 'minute', 'moment', 'time', 'noon', 'midnight', 'season', 'decade', 'trip', 'trips']);
+    const TIME_MODIFIERS = new Set(['last', 'next', 'past', 'previous', 'coming', 'early', 'late']);
     const DETERMINERS = new Set(['the', 'a', 'an', 'this', 'that', 'these', 'those', 'my', 'your', 'our', 'his', 'her', 'its', 'their']);
 
     const has = (t, tag) => t.tags.includes(tag);
@@ -66,7 +69,8 @@
     const isSentenceAdverb = t => has(t, 'Adverb') || /ly$/i.test(t.text) || INTENSIFIERS.has((t.normal || '').toLowerCase());
     const norm = t => (t.normal || t.text || '').toLowerCase().replace(/[^a-z0-9'’-]/g, '');
     const isNeg = t => has(t, 'Negative') || NEGATORS.has(norm(t)) || /n['’]t$/.test(norm(t));
-    const isVerb = t => has(t, 'Verb') && !has(t, 'Pronoun');
+    // compromise tags some time nouns as verbs ("By noon it is loud"): never a verb here.
+    const isVerb = t => has(t, 'Verb') && !has(t, 'Pronoun') && !TIME_WORDS.has(norm(t));
     const isAux = t => has(t, 'Auxiliary') || has(t, 'Modal') || ['will', 'would', 'can', 'could', 'may', 'might', 'shall', 'should', 'must', 'do', 'does', 'did', 'has', 'have', 'had'].includes(norm(t));
     const isCopula = t => has(t, 'Copula') || LINKING.has(norm(t));
     const isPossPronoun = (t, next) => has(t, 'Possessive') || (['his', 'her', 'its', 'their', 'my', 'your', 'our'].includes(norm(t)) && next && has(next, 'Noun') && !has(next, 'Pronoun'));
@@ -120,7 +124,9 @@
         // dates and any prepositional tail.
         function attrText(terms) {
             const keep = [];
-            for (const t of terms) {
+            for (let k = 0; k < terms.length; k++) {
+                const t = terms[k];
+                if (TIME_MODIFIERS.has(norm(t)) && terms[k + 1] && isTime(terms[k + 1])) { k++; continue; }   // "sick last spring"
                 if ((has(t, 'Preposition') || norm(t) === 'to') && keep.length) break;
                 if ((has(t, 'Determiner') || DETERMINERS.has(norm(t))) && keep.length) break;   // "open the whole afternoon"
                 if (isTime(t)) continue;

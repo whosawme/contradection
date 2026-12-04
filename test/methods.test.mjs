@@ -23,6 +23,15 @@ test('story: graph finds cheap/expensive; claim alignment also finds spacious/cr
     assert.ok(c.includes('cheap/expensive') && c.includes('cramped/spacious'), c.join(', '));
 });
 
+test('zoo: every object in the poster example gets its contradiction', () => {
+    const r = run('--sample', 'zoo');
+    const byObject = new Map(r.graph.map(f => [pairs([f])[0], f.object]));
+    for (const [pair, object] of [['cruel/gentle', 'Zoos'], ['cramped/spacious', 'lion enclosure'], ['clean/dirty', 'lion enclosure'],
+        ['happy/happy', 'elephants'], ['healthy/sick', 'penguins'], ['cheap/expensive', 'Tickets'], ['loud/quiet', 'Zoos']]) {
+        assert.equal(byObject.get(pair), object, pair + ' in ' + [...byObject].join(', '));
+    }
+});
+
 test('weather: "it will be raining" attaches to today and opposes "dry"', () => {
     const r = run('--sample', 'weather');
     assert.ok(r.graph.some(f => f.object === 'Today' && pairs([f])[0] === 'dry/raining'));

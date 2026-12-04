@@ -48,7 +48,7 @@ sampleSel.addEventListener('change', () => {
 });
 let saved = null;
 try { saved = localStorage.getItem(STORE); } catch (_) { /* storage unavailable */ }
-$('text').value = saved || CX.SAMPLES.witness.text;
+$('text').value = saved || CX.SAMPLES.zoo.text;
 $('run').addEventListener('click', analyze);
 $('text').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) analyze(); });
 

@@ -5,6 +5,10 @@
 }(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
     const SAMPLES = {
+        zoo: {
+            label: 'zoo',
+            text: 'Zoos are cruel to animals, the activist said. The keepers insist the zoo is nice and gentle. The lion enclosure is spacious and clean. Visitors said it was cramped and dirty. The elephants seem happy and calm. One keeper admitted they are not happy in winter. The penguins are healthy. The vet said the penguins were sick last spring. Tickets are cheap for children. A parent complained that the tickets were expensive. The zoo is quiet in the morning. By noon it is loud and crowded.',
+        },
         weather: {
             label: 'weather report',
             text: 'Today it will be raining all day. The pavement of the driveway today is so hot and dry. The garden looks green and healthy.',
