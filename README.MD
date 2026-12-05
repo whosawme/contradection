@@ -110,6 +110,102 @@ The page is static: serve the repo root and open `index.html`. The model
 (Xenova/bge-small-en-v1.5, q8, ~34 MB) downloads once from Hugging Face and
 is cached by the browser; compromise and transformers.js load from jsDelivr.
 
+## Use it in your project
+
+The two methods are packaged as a small library (`lib/`, no build step).
+
+```bash
+npm install github:whosawme/contradection compromise @huggingface/transformers
+```
+
+```js
+const { createDetector } = require('contradection');   // or: import { createDetector } from 'contradection'
+
+const cx = await createDetector();        // loads the model once (~34 MB, cached)
+const r = await cx.detect('The vault was locked. Later the guard said it was open.');
+r.contradictory      // true
+r.contradictions     // [{ method: 'graph', object: 'vault', a: 'locked', b: 'open',
+                     //    score: -0.72, relatedness: 0.62, sentences: [...], sentenceIndex: [0, 1] }]
+
+// Several texts (posts, reviews, statements): contradictions between them.
+const x = await cx.detectAcross([{ id: 'p1', text: '...' }, { id: 'p2', text: '...' }], { crossOnly: true });
+x.contradictions[0].docs   // ['p1', 'p2']
+```
+
+- **One file instead of a dependency:** copy `standalone/contradection.mjs`
+  (and `contradection.d.mts` for types). It has no imports; in a browser it
+  loads compromise and transformers.js from jsDelivr, in Node from
+  `node_modules`. Regenerate with `npm run build`.
+- **Bring your own pieces:** `createDetector({ nlp, pipeline })` to pass
+  compromise and the transformers.js `pipeline` from your bundle, or
+  `createDetector({ nlp, embed })` with your own embedder. The embedder must
+  be `Xenova/bge-small-en-v1.5` with mean pooling and unit-length vectors;
+  the opposition weights were trained on it.
+- **Options** (per call): `methods: ['graph', 'claims']`,
+  `graph: { threshold, gate, merge }`, `claims: { threshold, gate, topic }`.
+  The defaults are the page's. `methods: ['graph']` is the precise setting
+  (see the benchmark).
+- `cx.compare('hot', 'cold')` returns the raw and opposition cosine of two words.
+- Types are in `lib/index.d.ts`. Everything runs locally; no text leaves the process.
+
+## Benchmark
+
+`benchmark/cases.js` holds 120 short passages in 10 categories: 6
+contradictory passages per category and, for each, a control with one
+sentence changed so that nothing contradicts. Controls keep the opposed words
+and move them to another object ("The soup was hot. The salad was cold."), so
+they are hard negatives. Gold labels are the contradicting sentence pairs.
+`npm run bench` scores every system and writes `benchmark/results.json`.
+
+Two measures: **passage** (is the passage flagged at all?) and **pair** (are
+the right two sentences flagged?). Run of 2026-12-05, default settings:
+
+| System | Passage P | R | F1 | Acc | Pair P | R | F1 | ms/passage |
+|---|---|---|---|---|---|---|---|---|
+| Contradection (graph + claims) | 0.53 | 0.63 | 0.58 | 0.53 | 0.53 | 0.67 | 0.59 | 8 |
+| Graph method only | 0.87 | 0.55 | 0.67 | 0.73 | 0.87 | 0.59 | 0.70 | 8 |
+| Claims method only | 0.51 | 0.60 | 0.55 | 0.52 | 0.51 | 0.61 | 0.56 | 8 |
+| Ablation: no opposition projection | 0.50 | 0.10 | 0.17 | 0.50 | 0.50 | 0.09 | 0.15 | 8 |
+| NLI cross-encoder (reference) | 0.52 | 1.00 | 0.69 | 0.54 | 0.32 | 1.00 | 0.49 | 18 |
+
+Contradictory passages detected · controls falsely flagged, per category:
+
+| Category | Both | Graph | Claims | No projection | NLI |
+|---|---|---|---|---|---|
+| antonym | 2/6 · 2/6 | 1/6 · 0/6 | 2/6 · 2/6 | 0/6 · 0/6 | 6/6 · 6/6 |
+| negation | 6/6 · 6/6 | 6/6 · 3/6 | 6/6 · 6/6 | 6/6 · 6/6 | 6/6 · 6/6 |
+| pronoun | 5/6 · 4/6 | 5/6 · 0/6 | 4/6 · 4/6 | 0/6 · 0/6 | 6/6 · 6/6 |
+| reported | 6/6 · 5/6 | 6/6 · 1/6 | 6/6 · 5/6 | 0/6 · 0/6 | 6/6 · 6/6 |
+| distance | 6/6 · 5/6 | 6/6 · 1/6 | 6/6 · 5/6 | 0/6 · 0/6 | 6/6 · 6/6 |
+| paraphrase | 4/6 · 4/6 | 2/6 · 0/6 | 4/6 · 4/6 | 0/6 · 0/6 | 6/6 · 6/6 |
+| verb | 2/6 · 1/6 | 0/6 · 0/6 | 2/6 · 1/6 | 0/6 · 0/6 | 6/6 · 5/6 |
+| numeric | 0/6 · 1/6 | 0/6 · 0/6 | 0/6 · 1/6 | 0/6 · 0/6 | 6/6 · 5/6 |
+| world | 1/6 · 0/6 | 1/6 · 0/6 | 0/6 · 0/6 | 0/6 · 0/6 | 6/6 · 3/6 |
+| multi | 6/6 · 6/6 | 6/6 · 0/6 | 6/6 · 6/6 | 0/6 · 0/6 | 6/6 · 6/6 |
+
+What it shows:
+
+- The graph method is the precise one (0.87): it only compares attributes of
+  the same object, so it leaves most controls alone. It misses opposite
+  verbs, numbers, world knowledge, and adjectives followed by a phrase
+  ("shallow near the mill" is kept as one attribute).
+- Claim alignment adds a little recall and many false alarms: its topic gate
+  passes "The soup was hot" / "The salad was cold". Combined F1 is lower than
+  the graph alone.
+- The learned projection is what finds antonyms: without it only negation
+  scores as opposed (recall 0.10).
+- It generalises unevenly: 26 of 28 contradictions whose word pair is in the
+  training list are found, 5 of 14 whose pair is not.
+- The NLI cross-encoder finds every contradiction and flags 54 of 60
+  controls: it reads any two sentences as describing one situation. It also
+  runs once per sentence pair, so its cost grows with the square of the
+  passage length.
+
+Limits of the benchmark: the passages were written by the author of the
+method, are short and plain, and are in English only. Treat the numbers as a
+regression measure and a map of failure modes, not as a claim about text in
+the wild.
+
 ## Citation
 
 The approach was first presented in:

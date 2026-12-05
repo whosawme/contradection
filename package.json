@@ -1,17 +1,44 @@
 {
   "name": "contradection",
-  "version": "0.2.0",
-  "private": true,
+  "version": "0.3.0",
   "description": "Embedding-based contradiction detection: an object:attribute graph and claim alignment",
   "type": "commonjs",
   "scripts": {
     "cli": "node cli.mjs",
-    "test": "node --test test/*.test.mjs",
-    "train": "node training/train.mjs"
+    "build": "node scripts/build-standalone.mjs",
+    "test": "node scripts/build-standalone.mjs --check && node --test test/*.test.mjs",
+    "train": "node training/train.mjs",
+    "bench": "node benchmark/run.mjs"
   },
   "devDependencies": {
     "@huggingface/transformers": "3.0.2",
     "compromise": "14.14.4",
     "wrangler": "4.61.1"
+  },
+  "private": true,
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./standalone": {
+      "types": "./standalone/contradection.d.mts",
+      "default": "./standalone/contradection.mjs"
+    }
+  },
+  "files": [
+    "lib",
+    "src/opposition-weights.js",
+    "src/opposition.js",
+    "src/extract.js",
+    "src/graph.js",
+    "src/align.js",
+    "standalone"
+  ],
+  "peerDependencies": {
+    "@huggingface/transformers": "^3.0.2",
+    "compromise": "^14.14.4"
   }
 }

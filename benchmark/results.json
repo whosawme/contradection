@@ -1,0 +1,5661 @@
+{
+ "benchmark": {
+  "name": "Contradection benchmark",
+  "version": "1.0",
+  "passages": 120,
+  "contradictory": 60,
+  "goldPairs": 66,
+  "categories": {
+   "antonym": "Opposite adjectives on the same, repeated object",
+   "negation": "The same predicate asserted and denied",
+   "pronoun": "The object is carried by a pronoun",
+   "reported": "One side is reported speech",
+   "distance": "Three unrelated sentences between the two sides",
+   "paraphrase": "The object is named with a different word",
+   "verb": "Opposite events or actions",
+   "numeric": "Numbers, times and dates that cannot both hold",
+   "world": "No opposed words; needs knowledge of the world",
+   "multi": "Two contradictions in one passage"
+  }
+ },
+ "run": {
+  "date": "2026-12-05",
+  "library": "0.3.0",
+  "settings": {
+   "methods": [
+    "graph",
+    "claims"
+   ],
+   "graph": {
+    "threshold": -0.4,
+    "gate": 0.55,
+    "merge": 0.82
+   },
+   "claims": {
+    "threshold": -0.4,
+    "gate": 0.6,
+    "topic": 0.55
+   },
+   "crossOnly": false
+  },
+  "node": "v24.13.1",
+  "platform": "darwin arm64"
+ },
+ "systems": [
+  {
+   "id": "contradection",
+   "name": "Contradection (graph + claims)",
+   "note": "opposition cosine over Xenova/bge-small-en-v1.5 (q8), default settings",
+   "msPerPassage": 8.233593750000002,
+   "overall": {
+    "passage": {
+     "precision": 0.5277777777777778,
+     "recall": 0.6333333333333333,
+     "f1": 0.5757575757575758,
+     "tp": 38,
+     "fp": 34,
+     "fn": 22,
+     "tn": 26,
+     "accuracy": 0.5333333333333333
+    },
+    "pair": {
+     "precision": 0.5301204819277109,
+     "recall": 0.6666666666666666,
+     "f1": 0.5906040268456376,
+     "tp": 44,
+     "fp": 39,
+     "fn": 22
+    }
+   },
+   "byCategory": {
+    "antonym": {
+     "detected": 2,
+     "contradictory": 6,
+     "falseAlarms": 2,
+     "controls": 6
+    },
+    "negation": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 6,
+     "controls": 6
+    },
+    "pronoun": {
+     "detected": 5,
+     "contradictory": 6,
+     "falseAlarms": 4,
+     "controls": 6
+    },
+    "reported": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 5,
+     "controls": 6
+    },
+    "distance": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 5,
+     "controls": 6
+    },
+    "paraphrase": {
+     "detected": 4,
+     "contradictory": 6,
+     "falseAlarms": 4,
+     "controls": 6
+    },
+    "verb": {
+     "detected": 2,
+     "contradictory": 6,
+     "falseAlarms": 1,
+     "controls": 6
+    },
+    "numeric": {
+     "detected": 0,
+     "contradictory": 6,
+     "falseAlarms": 1,
+     "controls": 6
+    },
+    "world": {
+     "detected": 1,
+     "contradictory": 6,
+     "falseAlarms": 0,
+     "controls": 6
+    },
+    "multi": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 6,
+     "controls": 6
+    }
+   },
+   "vocabulary": {
+    "seen": {
+     "detected": 26,
+     "total": 28
+    },
+    "unseen": {
+     "detected": 5,
+     "total": 14
+    }
+   },
+   "items": [
+    {
+     "id": "antonym-1",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "antonym-1-control",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "antonym-2",
+     "flagged": []
+    },
+    {
+     "id": "antonym-2-control",
+     "flagged": []
+    },
+    {
+     "id": "antonym-3",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "antonym-3-control",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "antonym-4",
+     "flagged": []
+    },
+    {
+     "id": "antonym-4-control",
+     "flagged": []
+    },
+    {
+     "id": "antonym-5",
+     "flagged": []
+    },
+    {
+     "id": "antonym-5-control",
+     "flagged": []
+    },
+    {
+     "id": "antonym-6",
+     "flagged": []
+    },
+    {
+     "id": "antonym-6-control",
+     "flagged": []
+    },
+    {
+     "id": "negation-1",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-1-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-2",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "negation-2-control",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "negation-3",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-3-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-4",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-4-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-5",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "negation-5-control",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "negation-6",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-6-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "pronoun-1",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-1-control",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-2",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-2-control",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-3",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-3-control",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-4",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-4-control",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-5",
+     "flagged": [
+      "1-2",
+      "0-2"
+     ]
+    },
+    {
+     "id": "pronoun-5-control",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-6",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-6-control",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "reported-1",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-1-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-2",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-2-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-3",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-3-control",
+     "flagged": []
+    },
+    {
+     "id": "reported-4",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-4-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-5",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-5-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-6",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-6-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "distance-1",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-1-control",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-2",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-2-control",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-3",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-3-control",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-4",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-4-control",
+     "flagged": []
+    },
+    {
+     "id": "distance-5",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-5-control",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-6",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-6-control",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "paraphrase-1",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "paraphrase-1-control",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "paraphrase-2",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-2-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-3",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-3-control",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-4",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-4-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-5",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-5-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-6",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-6-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-1",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "verb-1-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "verb-2",
+     "flagged": []
+    },
+    {
+     "id": "verb-2-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-3",
+     "flagged": []
+    },
+    {
+     "id": "verb-3-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-4",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "verb-4-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-5",
+     "flagged": []
+    },
+    {
+     "id": "verb-5-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-6",
+     "flagged": []
+    },
+    {
+     "id": "verb-6-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-1",
+     "flagged": []
+    },
+    {
+     "id": "numeric-1-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-2",
+     "flagged": []
+    },
+    {
+     "id": "numeric-2-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "numeric-3",
+     "flagged": []
+    },
+    {
+     "id": "numeric-3-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-4",
+     "flagged": []
+    },
+    {
+     "id": "numeric-4-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-5",
+     "flagged": []
+    },
+    {
+     "id": "numeric-5-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-6",
+     "flagged": []
+    },
+    {
+     "id": "numeric-6-control",
+     "flagged": []
+    },
+    {
+     "id": "world-1",
+     "flagged": []
+    },
+    {
+     "id": "world-1-control",
+     "flagged": []
+    },
+    {
+     "id": "world-2",
+     "flagged": []
+    },
+    {
+     "id": "world-2-control",
+     "flagged": []
+    },
+    {
+     "id": "world-3",
+     "flagged": []
+    },
+    {
+     "id": "world-3-control",
+     "flagged": []
+    },
+    {
+     "id": "world-4",
+     "flagged": []
+    },
+    {
+     "id": "world-4-control",
+     "flagged": []
+    },
+    {
+     "id": "world-5",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "world-5-control",
+     "flagged": []
+    },
+    {
+     "id": "world-6",
+     "flagged": []
+    },
+    {
+     "id": "world-6-control",
+     "flagged": []
+    },
+    {
+     "id": "multi-1",
+     "flagged": [
+      "0-2",
+      "1-3",
+      "1-2"
+     ]
+    },
+    {
+     "id": "multi-1-control",
+     "flagged": [
+      "0-2",
+      "1-3"
+     ]
+    },
+    {
+     "id": "multi-2",
+     "flagged": [
+      "0-2",
+      "1-3"
+     ]
+    },
+    {
+     "id": "multi-2-control",
+     "flagged": [
+      "1-3"
+     ]
+    },
+    {
+     "id": "multi-3",
+     "flagged": [
+      "1-3",
+      "0-2"
+     ]
+    },
+    {
+     "id": "multi-3-control",
+     "flagged": [
+      "1-3"
+     ]
+    },
+    {
+     "id": "multi-4",
+     "flagged": [
+      "1-3",
+      "0-2"
+     ]
+    },
+    {
+     "id": "multi-4-control",
+     "flagged": [
+      "1-3",
+      "0-2"
+     ]
+    },
+    {
+     "id": "multi-5",
+     "flagged": [
+      "1-3",
+      "0-2"
+     ]
+    },
+    {
+     "id": "multi-5-control",
+     "flagged": [
+      "1-3",
+      "0-2"
+     ]
+    },
+    {
+     "id": "multi-6",
+     "flagged": [
+      "1-3",
+      "0-2"
+     ]
+    },
+    {
+     "id": "multi-6-control",
+     "flagged": [
+      "1-3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "graph",
+   "name": "Graph method only",
+   "note": "object:attribute graph",
+   "msPerPassage": 8.22306075833333,
+   "overall": {
+    "passage": {
+     "precision": 0.868421052631579,
+     "recall": 0.55,
+     "f1": 0.673469387755102,
+     "tp": 33,
+     "fp": 5,
+     "fn": 27,
+     "tn": 55,
+     "accuracy": 0.7333333333333333
+    },
+    "pair": {
+     "precision": 0.8666666666666667,
+     "recall": 0.5909090909090909,
+     "f1": 0.7027027027027029,
+     "tp": 39,
+     "fp": 6,
+     "fn": 27
+    }
+   },
+   "byCategory": {
+    "antonym": {
+     "detected": 1,
+     "contradictory": 6,
+     "falseAlarms": 0,
+     "controls": 6
+    },
+    "negation": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 3,
+     "controls": 6
+    },
+    "pronoun": {
+     "detected": 5,
+     "contradictory": 6,
+     "falseAlarms": 0,
+     "controls": 6
+    },
+    "reported": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 1,
+     "controls": 6
+    },
+    "distance": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 1,
+     "controls": 6
+    },
+    "paraphrase": {
+     "detected": 2,
+     "contradictory": 6,
+     "falseAlarms": 0,
+     "controls": 6
+    },
+    "verb": {
+     "detected": 0,
+     "contradictory": 6,
+     "falseAlarms": 0,
+     "controls": 6
+    },
+    "numeric": {
+     "detected": 0,
+     "contradictory": 6,
+     "falseAlarms": 0,
+     "controls": 6
+    },
+    "world": {
+     "detected": 1,
+     "contradictory": 6,
+     "falseAlarms": 0,
+     "controls": 6
+    },
+    "multi": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 0,
+     "controls": 6
+    }
+   },
+   "vocabulary": {
+    "seen": {
+     "detected": 22,
+     "total": 28
+    },
+    "unseen": {
+     "detected": 4,
+     "total": 14
+    }
+   },
+   "items": [
+    {
+     "id": "antonym-1",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "antonym-1-control",
+     "flagged": []
+    },
+    {
+     "id": "antonym-2",
+     "flagged": []
+    },
+    {
+     "id": "antonym-2-control",
+     "flagged": []
+    },
+    {
+     "id": "antonym-3",
+     "flagged": []
+    },
+    {
+     "id": "antonym-3-control",
+     "flagged": []
+    },
+    {
+     "id": "antonym-4",
+     "flagged": []
+    },
+    {
+     "id": "antonym-4-control",
+     "flagged": []
+    },
+    {
+     "id": "antonym-5",
+     "flagged": []
+    },
+    {
+     "id": "antonym-5-control",
+     "flagged": []
+    },
+    {
+     "id": "antonym-6",
+     "flagged": []
+    },
+    {
+     "id": "antonym-6-control",
+     "flagged": []
+    },
+    {
+     "id": "negation-1",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-1-control",
+     "flagged": []
+    },
+    {
+     "id": "negation-2",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "negation-2-control",
+     "flagged": []
+    },
+    {
+     "id": "negation-3",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-3-control",
+     "flagged": []
+    },
+    {
+     "id": "negation-4",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-4-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-5",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "negation-5-control",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "negation-6",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-6-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "pronoun-1",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-1-control",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-2",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-2-control",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-3",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-3-control",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-4",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-4-control",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-5",
+     "flagged": [
+      "1-2",
+      "0-2"
+     ]
+    },
+    {
+     "id": "pronoun-5-control",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-6",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-6-control",
+     "flagged": []
+    },
+    {
+     "id": "reported-1",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-1-control",
+     "flagged": []
+    },
+    {
+     "id": "reported-2",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-2-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-3",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-3-control",
+     "flagged": []
+    },
+    {
+     "id": "reported-4",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-4-control",
+     "flagged": []
+    },
+    {
+     "id": "reported-5",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-5-control",
+     "flagged": []
+    },
+    {
+     "id": "reported-6",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-6-control",
+     "flagged": []
+    },
+    {
+     "id": "distance-1",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-1-control",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-2",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-2-control",
+     "flagged": []
+    },
+    {
+     "id": "distance-3",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-3-control",
+     "flagged": []
+    },
+    {
+     "id": "distance-4",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-4-control",
+     "flagged": []
+    },
+    {
+     "id": "distance-5",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-5-control",
+     "flagged": []
+    },
+    {
+     "id": "distance-6",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-6-control",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-1",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "paraphrase-1-control",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-2",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-2-control",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-3",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-3-control",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-4",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-4-control",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-5",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-5-control",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-6",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-6-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-1",
+     "flagged": []
+    },
+    {
+     "id": "verb-1-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-2",
+     "flagged": []
+    },
+    {
+     "id": "verb-2-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-3",
+     "flagged": []
+    },
+    {
+     "id": "verb-3-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-4",
+     "flagged": []
+    },
+    {
+     "id": "verb-4-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-5",
+     "flagged": []
+    },
+    {
+     "id": "verb-5-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-6",
+     "flagged": []
+    },
+    {
+     "id": "verb-6-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-1",
+     "flagged": []
+    },
+    {
+     "id": "numeric-1-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-2",
+     "flagged": []
+    },
+    {
+     "id": "numeric-2-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-3",
+     "flagged": []
+    },
+    {
+     "id": "numeric-3-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-4",
+     "flagged": []
+    },
+    {
+     "id": "numeric-4-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-5",
+     "flagged": []
+    },
+    {
+     "id": "numeric-5-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-6",
+     "flagged": []
+    },
+    {
+     "id": "numeric-6-control",
+     "flagged": []
+    },
+    {
+     "id": "world-1",
+     "flagged": []
+    },
+    {
+     "id": "world-1-control",
+     "flagged": []
+    },
+    {
+     "id": "world-2",
+     "flagged": []
+    },
+    {
+     "id": "world-2-control",
+     "flagged": []
+    },
+    {
+     "id": "world-3",
+     "flagged": []
+    },
+    {
+     "id": "world-3-control",
+     "flagged": []
+    },
+    {
+     "id": "world-4",
+     "flagged": []
+    },
+    {
+     "id": "world-4-control",
+     "flagged": []
+    },
+    {
+     "id": "world-5",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "world-5-control",
+     "flagged": []
+    },
+    {
+     "id": "world-6",
+     "flagged": []
+    },
+    {
+     "id": "world-6-control",
+     "flagged": []
+    },
+    {
+     "id": "multi-1",
+     "flagged": [
+      "0-2",
+      "1-3"
+     ]
+    },
+    {
+     "id": "multi-1-control",
+     "flagged": []
+    },
+    {
+     "id": "multi-2",
+     "flagged": [
+      "0-2",
+      "1-3"
+     ]
+    },
+    {
+     "id": "multi-2-control",
+     "flagged": []
+    },
+    {
+     "id": "multi-3",
+     "flagged": [
+      "1-3",
+      "0-2"
+     ]
+    },
+    {
+     "id": "multi-3-control",
+     "flagged": []
+    },
+    {
+     "id": "multi-4",
+     "flagged": [
+      "1-3",
+      "0-2"
+     ]
+    },
+    {
+     "id": "multi-4-control",
+     "flagged": []
+    },
+    {
+     "id": "multi-5",
+     "flagged": [
+      "1-3",
+      "0-2"
+     ]
+    },
+    {
+     "id": "multi-5-control",
+     "flagged": []
+    },
+    {
+     "id": "multi-6",
+     "flagged": [
+      "1-3",
+      "0-2"
+     ]
+    },
+    {
+     "id": "multi-6-control",
+     "flagged": []
+    }
+   ]
+  },
+  {
+   "id": "claims",
+   "name": "Claims method only",
+   "note": "claim alignment",
+   "msPerPassage": 8.06649653333334,
+   "overall": {
+    "passage": {
+     "precision": 0.5142857142857142,
+     "recall": 0.6,
+     "f1": 0.5538461538461538,
+     "tp": 36,
+     "fp": 34,
+     "fn": 24,
+     "tn": 26,
+     "accuracy": 0.5166666666666667
+    },
+    "pair": {
+     "precision": 0.5128205128205128,
+     "recall": 0.6060606060606061,
+     "f1": 0.5555555555555556,
+     "tp": 40,
+     "fp": 38,
+     "fn": 26
+    }
+   },
+   "byCategory": {
+    "antonym": {
+     "detected": 2,
+     "contradictory": 6,
+     "falseAlarms": 2,
+     "controls": 6
+    },
+    "negation": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 6,
+     "controls": 6
+    },
+    "pronoun": {
+     "detected": 4,
+     "contradictory": 6,
+     "falseAlarms": 4,
+     "controls": 6
+    },
+    "reported": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 5,
+     "controls": 6
+    },
+    "distance": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 5,
+     "controls": 6
+    },
+    "paraphrase": {
+     "detected": 4,
+     "contradictory": 6,
+     "falseAlarms": 4,
+     "controls": 6
+    },
+    "verb": {
+     "detected": 2,
+     "contradictory": 6,
+     "falseAlarms": 1,
+     "controls": 6
+    },
+    "numeric": {
+     "detected": 0,
+     "contradictory": 6,
+     "falseAlarms": 1,
+     "controls": 6
+    },
+    "world": {
+     "detected": 0,
+     "contradictory": 6,
+     "falseAlarms": 0,
+     "controls": 6
+    },
+    "multi": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 6,
+     "controls": 6
+    }
+   },
+   "vocabulary": {
+    "seen": {
+     "detected": 25,
+     "total": 28
+    },
+    "unseen": {
+     "detected": 5,
+     "total": 14
+    }
+   },
+   "items": [
+    {
+     "id": "antonym-1",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "antonym-1-control",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "antonym-2",
+     "flagged": []
+    },
+    {
+     "id": "antonym-2-control",
+     "flagged": []
+    },
+    {
+     "id": "antonym-3",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "antonym-3-control",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "antonym-4",
+     "flagged": []
+    },
+    {
+     "id": "antonym-4-control",
+     "flagged": []
+    },
+    {
+     "id": "antonym-5",
+     "flagged": []
+    },
+    {
+     "id": "antonym-5-control",
+     "flagged": []
+    },
+    {
+     "id": "antonym-6",
+     "flagged": []
+    },
+    {
+     "id": "antonym-6-control",
+     "flagged": []
+    },
+    {
+     "id": "negation-1",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-1-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-2",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "negation-2-control",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "negation-3",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-3-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-4",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-4-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-5",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "negation-5-control",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "negation-6",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-6-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "pronoun-1",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-1-control",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-2",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-2-control",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-3",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-3-control",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-4",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-4-control",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-5",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-5-control",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-6",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-6-control",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "reported-1",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-1-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-2",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-2-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-3",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-3-control",
+     "flagged": []
+    },
+    {
+     "id": "reported-4",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-4-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-5",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-5-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-6",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-6-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "distance-1",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-1-control",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-2",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-2-control",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-3",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-3-control",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-4",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-4-control",
+     "flagged": []
+    },
+    {
+     "id": "distance-5",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-5-control",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-6",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-6-control",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "paraphrase-1",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "paraphrase-1-control",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "paraphrase-2",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-2-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-3",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-3-control",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-4",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-4-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-5",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-5-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-6",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-6-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-1",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "verb-1-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "verb-2",
+     "flagged": []
+    },
+    {
+     "id": "verb-2-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-3",
+     "flagged": []
+    },
+    {
+     "id": "verb-3-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-4",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "verb-4-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-5",
+     "flagged": []
+    },
+    {
+     "id": "verb-5-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-6",
+     "flagged": []
+    },
+    {
+     "id": "verb-6-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-1",
+     "flagged": []
+    },
+    {
+     "id": "numeric-1-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-2",
+     "flagged": []
+    },
+    {
+     "id": "numeric-2-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "numeric-3",
+     "flagged": []
+    },
+    {
+     "id": "numeric-3-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-4",
+     "flagged": []
+    },
+    {
+     "id": "numeric-4-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-5",
+     "flagged": []
+    },
+    {
+     "id": "numeric-5-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-6",
+     "flagged": []
+    },
+    {
+     "id": "numeric-6-control",
+     "flagged": []
+    },
+    {
+     "id": "world-1",
+     "flagged": []
+    },
+    {
+     "id": "world-1-control",
+     "flagged": []
+    },
+    {
+     "id": "world-2",
+     "flagged": []
+    },
+    {
+     "id": "world-2-control",
+     "flagged": []
+    },
+    {
+     "id": "world-3",
+     "flagged": []
+    },
+    {
+     "id": "world-3-control",
+     "flagged": []
+    },
+    {
+     "id": "world-4",
+     "flagged": []
+    },
+    {
+     "id": "world-4-control",
+     "flagged": []
+    },
+    {
+     "id": "world-5",
+     "flagged": []
+    },
+    {
+     "id": "world-5-control",
+     "flagged": []
+    },
+    {
+     "id": "world-6",
+     "flagged": []
+    },
+    {
+     "id": "world-6-control",
+     "flagged": []
+    },
+    {
+     "id": "multi-1",
+     "flagged": [
+      "0-2",
+      "1-3",
+      "1-2"
+     ]
+    },
+    {
+     "id": "multi-1-control",
+     "flagged": [
+      "0-2",
+      "1-3"
+     ]
+    },
+    {
+     "id": "multi-2",
+     "flagged": [
+      "1-3"
+     ]
+    },
+    {
+     "id": "multi-2-control",
+     "flagged": [
+      "1-3"
+     ]
+    },
+    {
+     "id": "multi-3",
+     "flagged": [
+      "1-3",
+      "0-2"
+     ]
+    },
+    {
+     "id": "multi-3-control",
+     "flagged": [
+      "1-3"
+     ]
+    },
+    {
+     "id": "multi-4",
+     "flagged": [
+      "1-3",
+      "0-2"
+     ]
+    },
+    {
+     "id": "multi-4-control",
+     "flagged": [
+      "1-3",
+      "0-2"
+     ]
+    },
+    {
+     "id": "multi-5",
+     "flagged": [
+      "1-3",
+      "0-2"
+     ]
+    },
+    {
+     "id": "multi-5-control",
+     "flagged": [
+      "1-3",
+      "0-2"
+     ]
+    },
+    {
+     "id": "multi-6",
+     "flagged": [
+      "1-3"
+     ]
+    },
+    {
+     "id": "multi-6-control",
+     "flagged": [
+      "1-3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "no-projection",
+   "name": "Ablation: no opposition projection",
+   "note": "same pipeline on plain embedding cosine",
+   "msPerPassage": 8.367157633333333,
+   "overall": {
+    "passage": {
+     "precision": 0.5,
+     "recall": 0.1,
+     "f1": 0.16666666666666669,
+     "tp": 6,
+     "fp": 6,
+     "fn": 54,
+     "tn": 54,
+     "accuracy": 0.5
+    },
+    "pair": {
+     "precision": 0.5,
+     "recall": 0.09090909090909091,
+     "f1": 0.15384615384615385,
+     "tp": 6,
+     "fp": 6,
+     "fn": 60
+    }
+   },
+   "byCategory": {
+    "antonym": {
+     "detected": 0,
+     "contradictory": 6,
+     "falseAlarms": 0,
+     "controls": 6
+    },
+    "negation": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 6,
+     "controls": 6
+    },
+    "pronoun": {
+     "detected": 0,
+     "contradictory": 6,
+     "falseAlarms": 0,
+     "controls": 6
+    },
+    "reported": {
+     "detected": 0,
+     "contradictory": 6,
+     "falseAlarms": 0,
+     "controls": 6
+    },
+    "distance": {
+     "detected": 0,
+     "contradictory": 6,
+     "falseAlarms": 0,
+     "controls": 6
+    },
+    "paraphrase": {
+     "detected": 0,
+     "contradictory": 6,
+     "falseAlarms": 0,
+     "controls": 6
+    },
+    "verb": {
+     "detected": 0,
+     "contradictory": 6,
+     "falseAlarms": 0,
+     "controls": 6
+    },
+    "numeric": {
+     "detected": 0,
+     "contradictory": 6,
+     "falseAlarms": 0,
+     "controls": 6
+    },
+    "world": {
+     "detected": 0,
+     "contradictory": 6,
+     "falseAlarms": 0,
+     "controls": 6
+    },
+    "multi": {
+     "detected": 0,
+     "contradictory": 6,
+     "falseAlarms": 0,
+     "controls": 6
+    }
+   },
+   "vocabulary": {
+    "seen": {
+     "detected": 0,
+     "total": 28
+    },
+    "unseen": {
+     "detected": 0,
+     "total": 14
+    }
+   },
+   "items": [
+    {
+     "id": "antonym-1",
+     "flagged": []
+    },
+    {
+     "id": "antonym-1-control",
+     "flagged": []
+    },
+    {
+     "id": "antonym-2",
+     "flagged": []
+    },
+    {
+     "id": "antonym-2-control",
+     "flagged": []
+    },
+    {
+     "id": "antonym-3",
+     "flagged": []
+    },
+    {
+     "id": "antonym-3-control",
+     "flagged": []
+    },
+    {
+     "id": "antonym-4",
+     "flagged": []
+    },
+    {
+     "id": "antonym-4-control",
+     "flagged": []
+    },
+    {
+     "id": "antonym-5",
+     "flagged": []
+    },
+    {
+     "id": "antonym-5-control",
+     "flagged": []
+    },
+    {
+     "id": "antonym-6",
+     "flagged": []
+    },
+    {
+     "id": "antonym-6-control",
+     "flagged": []
+    },
+    {
+     "id": "negation-1",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-1-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-2",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "negation-2-control",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "negation-3",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-3-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-4",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-4-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-5",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "negation-5-control",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "negation-6",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-6-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "pronoun-1",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-1-control",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-2",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-2-control",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-3",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-3-control",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-4",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-4-control",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-5",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-5-control",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-6",
+     "flagged": []
+    },
+    {
+     "id": "pronoun-6-control",
+     "flagged": []
+    },
+    {
+     "id": "reported-1",
+     "flagged": []
+    },
+    {
+     "id": "reported-1-control",
+     "flagged": []
+    },
+    {
+     "id": "reported-2",
+     "flagged": []
+    },
+    {
+     "id": "reported-2-control",
+     "flagged": []
+    },
+    {
+     "id": "reported-3",
+     "flagged": []
+    },
+    {
+     "id": "reported-3-control",
+     "flagged": []
+    },
+    {
+     "id": "reported-4",
+     "flagged": []
+    },
+    {
+     "id": "reported-4-control",
+     "flagged": []
+    },
+    {
+     "id": "reported-5",
+     "flagged": []
+    },
+    {
+     "id": "reported-5-control",
+     "flagged": []
+    },
+    {
+     "id": "reported-6",
+     "flagged": []
+    },
+    {
+     "id": "reported-6-control",
+     "flagged": []
+    },
+    {
+     "id": "distance-1",
+     "flagged": []
+    },
+    {
+     "id": "distance-1-control",
+     "flagged": []
+    },
+    {
+     "id": "distance-2",
+     "flagged": []
+    },
+    {
+     "id": "distance-2-control",
+     "flagged": []
+    },
+    {
+     "id": "distance-3",
+     "flagged": []
+    },
+    {
+     "id": "distance-3-control",
+     "flagged": []
+    },
+    {
+     "id": "distance-4",
+     "flagged": []
+    },
+    {
+     "id": "distance-4-control",
+     "flagged": []
+    },
+    {
+     "id": "distance-5",
+     "flagged": []
+    },
+    {
+     "id": "distance-5-control",
+     "flagged": []
+    },
+    {
+     "id": "distance-6",
+     "flagged": []
+    },
+    {
+     "id": "distance-6-control",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-1",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-1-control",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-2",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-2-control",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-3",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-3-control",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-4",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-4-control",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-5",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-5-control",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-6",
+     "flagged": []
+    },
+    {
+     "id": "paraphrase-6-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-1",
+     "flagged": []
+    },
+    {
+     "id": "verb-1-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-2",
+     "flagged": []
+    },
+    {
+     "id": "verb-2-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-3",
+     "flagged": []
+    },
+    {
+     "id": "verb-3-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-4",
+     "flagged": []
+    },
+    {
+     "id": "verb-4-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-5",
+     "flagged": []
+    },
+    {
+     "id": "verb-5-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-6",
+     "flagged": []
+    },
+    {
+     "id": "verb-6-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-1",
+     "flagged": []
+    },
+    {
+     "id": "numeric-1-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-2",
+     "flagged": []
+    },
+    {
+     "id": "numeric-2-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-3",
+     "flagged": []
+    },
+    {
+     "id": "numeric-3-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-4",
+     "flagged": []
+    },
+    {
+     "id": "numeric-4-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-5",
+     "flagged": []
+    },
+    {
+     "id": "numeric-5-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-6",
+     "flagged": []
+    },
+    {
+     "id": "numeric-6-control",
+     "flagged": []
+    },
+    {
+     "id": "world-1",
+     "flagged": []
+    },
+    {
+     "id": "world-1-control",
+     "flagged": []
+    },
+    {
+     "id": "world-2",
+     "flagged": []
+    },
+    {
+     "id": "world-2-control",
+     "flagged": []
+    },
+    {
+     "id": "world-3",
+     "flagged": []
+    },
+    {
+     "id": "world-3-control",
+     "flagged": []
+    },
+    {
+     "id": "world-4",
+     "flagged": []
+    },
+    {
+     "id": "world-4-control",
+     "flagged": []
+    },
+    {
+     "id": "world-5",
+     "flagged": []
+    },
+    {
+     "id": "world-5-control",
+     "flagged": []
+    },
+    {
+     "id": "world-6",
+     "flagged": []
+    },
+    {
+     "id": "world-6-control",
+     "flagged": []
+    },
+    {
+     "id": "multi-1",
+     "flagged": []
+    },
+    {
+     "id": "multi-1-control",
+     "flagged": []
+    },
+    {
+     "id": "multi-2",
+     "flagged": []
+    },
+    {
+     "id": "multi-2-control",
+     "flagged": []
+    },
+    {
+     "id": "multi-3",
+     "flagged": []
+    },
+    {
+     "id": "multi-3-control",
+     "flagged": []
+    },
+    {
+     "id": "multi-4",
+     "flagged": []
+    },
+    {
+     "id": "multi-4-control",
+     "flagged": []
+    },
+    {
+     "id": "multi-5",
+     "flagged": []
+    },
+    {
+     "id": "multi-5-control",
+     "flagged": []
+    },
+    {
+     "id": "multi-6",
+     "flagged": []
+    },
+    {
+     "id": "multi-6-control",
+     "flagged": []
+    }
+   ]
+  },
+  {
+   "id": "nli",
+   "name": "NLI cross-encoder (reference)",
+   "note": "Xenova/nli-deberta-v3-xsmall (q8) on every sentence pair, both directions, P(contradiction) >= 0.5",
+   "msPerPassage": 17.883286458333334,
+   "overall": {
+    "passage": {
+     "precision": 0.5217391304347826,
+     "recall": 1,
+     "f1": 0.6857142857142856,
+     "tp": 60,
+     "fp": 55,
+     "fn": 0,
+     "tn": 5,
+     "accuracy": 0.5416666666666666
+    },
+    "pair": {
+     "precision": 0.3235294117647059,
+     "recall": 1,
+     "f1": 0.48888888888888893,
+     "tp": 66,
+     "fp": 138,
+     "fn": 0
+    }
+   },
+   "byCategory": {
+    "antonym": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 6,
+     "controls": 6
+    },
+    "negation": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 6,
+     "controls": 6
+    },
+    "pronoun": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 6,
+     "controls": 6
+    },
+    "reported": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 6,
+     "controls": 6
+    },
+    "distance": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 6,
+     "controls": 6
+    },
+    "paraphrase": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 6,
+     "controls": 6
+    },
+    "verb": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 5,
+     "controls": 6
+    },
+    "numeric": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 5,
+     "controls": 6
+    },
+    "world": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 3,
+     "controls": 6
+    },
+    "multi": {
+     "detected": 6,
+     "contradictory": 6,
+     "falseAlarms": 6,
+     "controls": 6
+    }
+   },
+   "vocabulary": {
+    "seen": {
+     "detected": 28,
+     "total": 28
+    },
+    "unseen": {
+     "detected": 14,
+     "total": 14
+    }
+   },
+   "items": [
+    {
+     "id": "antonym-1",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "antonym-1-control",
+     "flagged": [
+      "1-2",
+      "0-2"
+     ]
+    },
+    {
+     "id": "antonym-2",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "antonym-2-control",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "antonym-3",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "antonym-3-control",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "antonym-4",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "antonym-4-control",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "antonym-5",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "antonym-5-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "antonym-6",
+     "flagged": [
+      "0-2",
+      "1-2"
+     ]
+    },
+    {
+     "id": "antonym-6-control",
+     "flagged": [
+      "0-2",
+      "1-2"
+     ]
+    },
+    {
+     "id": "negation-1",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-1-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-2",
+     "flagged": [
+      "0-2",
+      "1-2"
+     ]
+    },
+    {
+     "id": "negation-2-control",
+     "flagged": [
+      "0-2",
+      "1-2"
+     ]
+    },
+    {
+     "id": "negation-3",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-3-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-4",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-4-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-5",
+     "flagged": [
+      "0-2"
+     ]
+    },
+    {
+     "id": "negation-5-control",
+     "flagged": [
+      "0-2",
+      "1-2"
+     ]
+    },
+    {
+     "id": "negation-6",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "negation-6-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "pronoun-1",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-1-control",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-2",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-2-control",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-3",
+     "flagged": [
+      "0-1",
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-3-control",
+     "flagged": [
+      "0-1",
+      "1-2",
+      "0-2"
+     ]
+    },
+    {
+     "id": "pronoun-4",
+     "flagged": [
+      "1-2",
+      "0-2"
+     ]
+    },
+    {
+     "id": "pronoun-4-control",
+     "flagged": [
+      "0-2",
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-5",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-5-control",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-6",
+     "flagged": [
+      "0-2",
+      "1-2"
+     ]
+    },
+    {
+     "id": "pronoun-6-control",
+     "flagged": [
+      "1-2"
+     ]
+    },
+    {
+     "id": "reported-1",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-1-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-2",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-2-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-3",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-3-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-4",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-4-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-5",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-5-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-6",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "reported-6-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "distance-1",
+     "flagged": [
+      "0-2",
+      "0-3",
+      "0-4",
+      "0-1",
+      "1-3",
+      "1-4",
+      "1-2",
+      "2-3",
+      "2-4",
+      "3-4"
+     ]
+    },
+    {
+     "id": "distance-1-control",
+     "flagged": [
+      "0-2",
+      "0-3",
+      "0-4",
+      "0-1",
+      "1-3",
+      "1-4",
+      "2-3",
+      "2-4",
+      "3-4"
+     ]
+    },
+    {
+     "id": "distance-2",
+     "flagged": [
+      "0-4",
+      "1-2"
+     ]
+    },
+    {
+     "id": "distance-2-control",
+     "flagged": [
+      "0-4",
+      "1-4",
+      "1-2"
+     ]
+    },
+    {
+     "id": "distance-3",
+     "flagged": [
+      "0-4",
+      "1-2",
+      "1-3"
+     ]
+    },
+    {
+     "id": "distance-3-control",
+     "flagged": [
+      "0-4",
+      "1-2",
+      "1-3",
+      "2-4"
+     ]
+    },
+    {
+     "id": "distance-4",
+     "flagged": [
+      "0-3",
+      "0-4",
+      "3-4"
+     ]
+    },
+    {
+     "id": "distance-4-control",
+     "flagged": [
+      "0-4"
+     ]
+    },
+    {
+     "id": "distance-5",
+     "flagged": [
+      "0-2",
+      "0-3",
+      "0-4",
+      "2-3",
+      "3-4"
+     ]
+    },
+    {
+     "id": "distance-5-control",
+     "flagged": [
+      "0-2",
+      "0-3",
+      "0-4",
+      "2-3",
+      "2-4",
+      "3-4"
+     ]
+    },
+    {
+     "id": "distance-6",
+     "flagged": [
+      "0-3",
+      "0-4",
+      "1-3",
+      "1-2",
+      "2-3",
+      "3-4"
+     ]
+    },
+    {
+     "id": "distance-6-control",
+     "flagged": [
+      "0-4",
+      "1-3",
+      "2-3",
+      "0-3",
+      "3-4"
+     ]
+    },
+    {
+     "id": "paraphrase-1",
+     "flagged": [
+      "0-2",
+      "1-2"
+     ]
+    },
+    {
+     "id": "paraphrase-1-control",
+     "flagged": [
+      "0-2",
+      "1-2"
+     ]
+    },
+    {
+     "id": "paraphrase-2",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-2-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-3",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-3-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-4",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-4-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-5",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-5-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-6",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "paraphrase-6-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "verb-1",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "verb-1-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "verb-2",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "verb-2-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "verb-3",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "verb-3-control",
+     "flagged": []
+    },
+    {
+     "id": "verb-4",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "verb-4-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "verb-5",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "verb-5-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "verb-6",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "verb-6-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "numeric-1",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "numeric-1-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "numeric-2",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "numeric-2-control",
+     "flagged": []
+    },
+    {
+     "id": "numeric-3",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "numeric-3-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "numeric-4",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "numeric-4-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "numeric-5",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "numeric-5-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "numeric-6",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "numeric-6-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "world-1",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "world-1-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "world-2",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "world-2-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "world-3",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "world-3-control",
+     "flagged": []
+    },
+    {
+     "id": "world-4",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "world-4-control",
+     "flagged": []
+    },
+    {
+     "id": "world-5",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "world-5-control",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "world-6",
+     "flagged": [
+      "0-1"
+     ]
+    },
+    {
+     "id": "world-6-control",
+     "flagged": []
+    },
+    {
+     "id": "multi-1",
+     "flagged": [
+      "0-2",
+      "1-2",
+      "0-3",
+      "1-3"
+     ]
+    },
+    {
+     "id": "multi-1-control",
+     "flagged": [
+      "0-2",
+      "1-2",
+      "0-3",
+      "1-3"
+     ]
+    },
+    {
+     "id": "multi-2",
+     "flagged": [
+      "0-2",
+      "0-1",
+      "1-3"
+     ]
+    },
+    {
+     "id": "multi-2-control",
+     "flagged": [
+      "0-2",
+      "0-1",
+      "1-3"
+     ]
+    },
+    {
+     "id": "multi-3",
+     "flagged": [
+      "0-2",
+      "0-1",
+      "1-3",
+      "2-3"
+     ]
+    },
+    {
+     "id": "multi-3-control",
+     "flagged": [
+      "0-2",
+      "0-1",
+      "1-3",
+      "0-3"
+     ]
+    },
+    {
+     "id": "multi-4",
+     "flagged": [
+      "0-2",
+      "0-3",
+      "1-2",
+      "1-3"
+     ]
+    },
+    {
+     "id": "multi-4-control",
+     "flagged": [
+      "0-2",
+      "1-2",
+      "1-3",
+      "0-3"
+     ]
+    },
+    {
+     "id": "multi-5",
+     "flagged": [
+      "0-2",
+      "0-3",
+      "1-3"
+     ]
+    },
+    {
+     "id": "multi-5-control",
+     "flagged": [
+      "0-2",
+      "1-3",
+      "0-3"
+     ]
+    },
+    {
+     "id": "multi-6",
+     "flagged": [
+      "0-3",
+      "1-3",
+      "0-2"
+     ]
+    },
+    {
+     "id": "multi-6-control",
+     "flagged": [
+      "0-3",
+      "1-3",
+      "0-2"
+     ]
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "antonym-1",
+   "category": "antonym",
+   "label": "contradiction",
+   "sentences": [
+    "The waiter brought the soup at eight.",
+    "The soup was hot.",
+    "The soup was cold."
+   ],
+   "gold": [
+    [
+     1,
+     2
+    ]
+   ],
+   "w": [
+    "hot",
+    "cold"
+   ]
+  },
+  {
+   "id": "antonym-1-control",
+   "category": "antonym",
+   "label": "consistent",
+   "sentences": [
+    "The waiter brought the soup at eight.",
+    "The soup was hot.",
+    "The salad was cold."
+   ],
+   "gold": [],
+   "w": [
+    "hot",
+    "cold"
+   ]
+  },
+  {
+   "id": "antonym-2",
+   "category": "antonym",
+   "label": "contradiction",
+   "sentences": [
+    "The new teacher is lenient with late homework.",
+    "Parents like her.",
+    "The new teacher is strict with late homework."
+   ],
+   "gold": [
+    [
+     0,
+     2
+    ]
+   ],
+   "w": [
+    "lenient",
+    "strict"
+   ]
+  },
+  {
+   "id": "antonym-2-control",
+   "category": "antonym",
+   "label": "consistent",
+   "sentences": [
+    "The new teacher is lenient with late homework.",
+    "Parents like her.",
+    "The old headmaster was strict with late homework."
+   ],
+   "gold": [],
+   "w": [
+    "lenient",
+    "strict"
+   ]
+  },
+  {
+   "id": "antonym-3",
+   "category": "antonym",
+   "label": "contradiction",
+   "sentences": [
+    "The river is shallow near the mill.",
+    "Children wade across it.",
+    "The river is deep near the mill."
+   ],
+   "gold": [
+    [
+     0,
+     2
+    ]
+   ],
+   "w": [
+    "shallow",
+    "deep"
+   ]
+  },
+  {
+   "id": "antonym-3-control",
+   "category": "antonym",
+   "label": "consistent",
+   "sentences": [
+    "The river is shallow near the mill.",
+    "Children wade across it.",
+    "The lake is deep near the dam."
+   ],
+   "gold": [],
+   "w": [
+    "shallow",
+    "deep"
+   ]
+  },
+  {
+   "id": "antonym-4",
+   "category": "antonym",
+   "label": "contradiction",
+   "sentences": [
+    "The footbridge is sturdy.",
+    "Hikers cross it every day.",
+    "The footbridge is rickety."
+   ],
+   "gold": [
+    [
+     0,
+     2
+    ]
+   ],
+   "w": [
+    "sturdy",
+    "rickety"
+   ]
+  },
+  {
+   "id": "antonym-4-control",
+   "category": "antonym",
+   "label": "consistent",
+   "sentences": [
+    "The footbridge is sturdy.",
+    "Hikers cross it every day.",
+    "The old ladder is rickety."
+   ],
+   "gold": [],
+   "w": [
+    "sturdy",
+    "rickety"
+   ]
+  },
+  {
+   "id": "antonym-5",
+   "category": "antonym",
+   "label": "contradiction",
+   "sentences": [
+    "The market street was crowded on Sunday.",
+    "The market street was deserted on Sunday."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": [
+    "crowded",
+    "deserted"
+   ]
+  },
+  {
+   "id": "antonym-5-control",
+   "category": "antonym",
+   "label": "consistent",
+   "sentences": [
+    "The market street was crowded on Sunday.",
+    "The harbour road was deserted on Sunday."
+   ],
+   "gold": [],
+   "w": [
+    "crowded",
+    "deserted"
+   ]
+  },
+  {
+   "id": "antonym-6",
+   "category": "antonym",
+   "label": "contradiction",
+   "sentences": [
+    "Our landlord is generous.",
+    "He fixed the roof last year.",
+    "Our landlord is stingy."
+   ],
+   "gold": [
+    [
+     0,
+     2
+    ]
+   ],
+   "w": [
+    "generous",
+    "stingy"
+   ]
+  },
+  {
+   "id": "antonym-6-control",
+   "category": "antonym",
+   "label": "consistent",
+   "sentences": [
+    "Our landlord is generous.",
+    "He fixed the roof last year.",
+    "The previous owner was stingy."
+   ],
+   "gold": [],
+   "w": [
+    "generous",
+    "stingy"
+   ]
+  },
+  {
+   "id": "negation-1",
+   "category": "negation",
+   "label": "contradiction",
+   "sentences": [
+    "The back door is locked.",
+    "The back door is not locked."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": null
+  },
+  {
+   "id": "negation-1-control",
+   "category": "negation",
+   "label": "consistent",
+   "sentences": [
+    "The back door is locked.",
+    "The side window is not locked."
+   ],
+   "gold": [],
+   "w": null
+  },
+  {
+   "id": "negation-2",
+   "category": "negation",
+   "label": "contradiction",
+   "sentences": [
+    "The printer on the second floor is working.",
+    "Nobody has complained.",
+    "The printer on the second floor is not working."
+   ],
+   "gold": [
+    [
+     0,
+     2
+    ]
+   ],
+   "w": null
+  },
+  {
+   "id": "negation-2-control",
+   "category": "negation",
+   "label": "consistent",
+   "sentences": [
+    "The printer on the second floor is working.",
+    "Nobody has complained.",
+    "The scanner on the third floor is not working."
+   ],
+   "gold": [],
+   "w": null
+  },
+  {
+   "id": "negation-3",
+   "category": "negation",
+   "label": "contradiction",
+   "sentences": [
+    "Maria is a vegetarian.",
+    "Maria is not a vegetarian."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": null
+  },
+  {
+   "id": "negation-3-control",
+   "category": "negation",
+   "label": "consistent",
+   "sentences": [
+    "Maria is a vegetarian.",
+    "Her husband is not a vegetarian."
+   ],
+   "gold": [],
+   "w": null
+  },
+  {
+   "id": "negation-4",
+   "category": "negation",
+   "label": "contradiction",
+   "sentences": [
+    "The water in the bay is safe for swimming.",
+    "The water in the bay is not safe for swimming."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": null
+  },
+  {
+   "id": "negation-4-control",
+   "category": "negation",
+   "label": "consistent",
+   "sentences": [
+    "The water in the bay is safe for swimming.",
+    "The water in the canal is not safe for swimming."
+   ],
+   "gold": [],
+   "w": null
+  },
+  {
+   "id": "negation-5",
+   "category": "negation",
+   "label": "contradiction",
+   "sentences": [
+    "The museum was open on Monday.",
+    "We checked the sign twice.",
+    "The museum was not open on Monday."
+   ],
+   "gold": [
+    [
+     0,
+     2
+    ]
+   ],
+   "w": null
+  },
+  {
+   "id": "negation-5-control",
+   "category": "negation",
+   "label": "consistent",
+   "sentences": [
+    "The museum was open on Monday.",
+    "We checked the sign twice.",
+    "The library was not open on Monday."
+   ],
+   "gold": [],
+   "w": null
+  },
+  {
+   "id": "negation-6",
+   "category": "negation",
+   "label": "contradiction",
+   "sentences": [
+    "The patient is allergic to penicillin.",
+    "The patient is not allergic to penicillin."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": null
+  },
+  {
+   "id": "negation-6-control",
+   "category": "negation",
+   "label": "consistent",
+   "sentences": [
+    "The patient is allergic to penicillin.",
+    "The patient is not allergic to latex."
+   ],
+   "gold": [],
+   "w": null
+  },
+  {
+   "id": "pronoun-1",
+   "category": "pronoun",
+   "label": "contradiction",
+   "sentences": [
+    "The hotel sits on a hill above the town.",
+    "It is quiet at night.",
+    "It is noisy at night."
+   ],
+   "gold": [
+    [
+     1,
+     2
+    ]
+   ],
+   "w": [
+    "quiet",
+    "noisy"
+   ]
+  },
+  {
+   "id": "pronoun-1-control",
+   "category": "pronoun",
+   "label": "consistent",
+   "sentences": [
+    "The hotel sits on a hill above the town.",
+    "It is quiet at night.",
+    "The town is noisy at night."
+   ],
+   "gold": [],
+   "w": [
+    "quiet",
+    "noisy"
+   ]
+  },
+  {
+   "id": "pronoun-2",
+   "category": "pronoun",
+   "label": "contradiction",
+   "sentences": [
+    "Anna joined the team in spring.",
+    "She is patient with new players.",
+    "She is impatient with new players."
+   ],
+   "gold": [
+    [
+     1,
+     2
+    ]
+   ],
+   "w": [
+    "patient",
+    "impatient"
+   ]
+  },
+  {
+   "id": "pronoun-2-control",
+   "category": "pronoun",
+   "label": "consistent",
+   "sentences": [
+    "Anna joined the team in spring.",
+    "She is patient with new players.",
+    "The coach is impatient with new players."
+   ],
+   "gold": [],
+   "w": [
+    "patient",
+    "impatient"
+   ]
+  },
+  {
+   "id": "pronoun-3",
+   "category": "pronoun",
+   "label": "contradiction",
+   "sentences": [
+    "The lake freezes every winter.",
+    "It is safe to skate on.",
+    "It is dangerous to skate on."
+   ],
+   "gold": [
+    [
+     1,
+     2
+    ]
+   ],
+   "w": [
+    "safe",
+    "dangerous"
+   ]
+  },
+  {
+   "id": "pronoun-3-control",
+   "category": "pronoun",
+   "label": "consistent",
+   "sentences": [
+    "The lake freezes every winter.",
+    "It is safe to skate on.",
+    "The river is dangerous to skate on."
+   ],
+   "gold": [],
+   "w": [
+    "safe",
+    "dangerous"
+   ]
+  },
+  {
+   "id": "pronoun-4",
+   "category": "pronoun",
+   "label": "contradiction",
+   "sentences": [
+    "My grandfather keeps bees.",
+    "He is healthy.",
+    "He is ill."
+   ],
+   "gold": [
+    [
+     1,
+     2
+    ]
+   ],
+   "w": [
+    "healthy",
+    "ill"
+   ]
+  },
+  {
+   "id": "pronoun-4-control",
+   "category": "pronoun",
+   "label": "consistent",
+   "sentences": [
+    "My grandfather keeps bees.",
+    "He is healthy.",
+    "His dog is ill."
+   ],
+   "gold": [],
+   "w": [
+    "healthy",
+    "ill"
+   ]
+  },
+  {
+   "id": "pronoun-5",
+   "category": "pronoun",
+   "label": "contradiction",
+   "sentences": [
+    "The committee met on Friday.",
+    "They were unanimous.",
+    "They were divided."
+   ],
+   "gold": [
+    [
+     1,
+     2
+    ]
+   ],
+   "w": [
+    "unanimous",
+    "divided"
+   ]
+  },
+  {
+   "id": "pronoun-5-control",
+   "category": "pronoun",
+   "label": "consistent",
+   "sentences": [
+    "The committee met on Friday.",
+    "They were unanimous.",
+    "The shareholders were divided."
+   ],
+   "gold": [],
+   "w": [
+    "unanimous",
+    "divided"
+   ]
+  },
+  {
+   "id": "pronoun-6",
+   "category": "pronoun",
+   "label": "contradiction",
+   "sentences": [
+    "The apartment is on the fourth floor.",
+    "It is bright in the morning.",
+    "It is dark in the morning."
+   ],
+   "gold": [
+    [
+     1,
+     2
+    ]
+   ],
+   "w": [
+    "bright",
+    "dark"
+   ]
+  },
+  {
+   "id": "pronoun-6-control",
+   "category": "pronoun",
+   "label": "consistent",
+   "sentences": [
+    "The apartment is on the fourth floor.",
+    "It is bright in the morning.",
+    "The stairwell is dark in the morning."
+   ],
+   "gold": [],
+   "w": [
+    "bright",
+    "dark"
+   ]
+  },
+  {
+   "id": "reported-1",
+   "category": "reported",
+   "label": "contradiction",
+   "sentences": [
+    "The suspect was calm during the interview.",
+    "The officer said the suspect was agitated."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": [
+    "calm",
+    "agitated"
+   ]
+  },
+  {
+   "id": "reported-1-control",
+   "category": "reported",
+   "label": "consistent",
+   "sentences": [
+    "The suspect was calm during the interview.",
+    "The officer said the lawyer was agitated."
+   ],
+   "gold": [],
+   "w": [
+    "calm",
+    "agitated"
+   ]
+  },
+  {
+   "id": "reported-2",
+   "category": "reported",
+   "label": "contradiction",
+   "sentences": [
+    "The bakery was closed on Tuesday.",
+    "A customer said that the bakery was open on Tuesday."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": [
+    "closed",
+    "open"
+   ]
+  },
+  {
+   "id": "reported-2-control",
+   "category": "reported",
+   "label": "consistent",
+   "sentences": [
+    "The bakery was closed on Tuesday.",
+    "A customer said that the pharmacy was open on Tuesday."
+   ],
+   "gold": [],
+   "w": [
+    "closed",
+    "open"
+   ]
+  },
+  {
+   "id": "reported-3",
+   "category": "reported",
+   "label": "contradiction",
+   "sentences": [
+    "The concert hall was full.",
+    "The organiser admitted the concert hall was empty."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": [
+    "full",
+    "empty"
+   ]
+  },
+  {
+   "id": "reported-3-control",
+   "category": "reported",
+   "label": "consistent",
+   "sentences": [
+    "The concert hall was full.",
+    "The organiser admitted the car park was empty."
+   ],
+   "gold": [],
+   "w": [
+    "full",
+    "empty"
+   ]
+  },
+  {
+   "id": "reported-4",
+   "category": "reported",
+   "label": "contradiction",
+   "sentences": [
+    "The trail is easy.",
+    "The guide warned that the trail is difficult."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": [
+    "easy",
+    "difficult"
+   ]
+  },
+  {
+   "id": "reported-4-control",
+   "category": "reported",
+   "label": "consistent",
+   "sentences": [
+    "The trail is easy.",
+    "The guide warned that the summit route is difficult."
+   ],
+   "gold": [],
+   "w": [
+    "easy",
+    "difficult"
+   ]
+  },
+  {
+   "id": "reported-5",
+   "category": "reported",
+   "label": "contradiction",
+   "sentences": [
+    "The package arrived early.",
+    "The courier insisted the package arrived late."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": [
+    "early",
+    "late"
+   ]
+  },
+  {
+   "id": "reported-5-control",
+   "category": "reported",
+   "label": "consistent",
+   "sentences": [
+    "The package arrived early.",
+    "The courier insisted the invoice arrived late."
+   ],
+   "gold": [],
+   "w": [
+    "early",
+    "late"
+   ]
+  },
+  {
+   "id": "reported-6",
+   "category": "reported",
+   "label": "contradiction",
+   "sentences": [
+    "The witness was sober.",
+    "The barman claimed the witness was drunk."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": [
+    "sober",
+    "drunk"
+   ]
+  },
+  {
+   "id": "reported-6-control",
+   "category": "reported",
+   "label": "consistent",
+   "sentences": [
+    "The witness was sober.",
+    "The barman claimed the driver was drunk."
+   ],
+   "gold": [],
+   "w": [
+    "sober",
+    "drunk"
+   ]
+  },
+  {
+   "id": "distance-1",
+   "category": "distance",
+   "label": "contradiction",
+   "sentences": [
+    "The warehouse on Dock Street is empty.",
+    "Rain fell all morning.",
+    "Two trucks waited at the gate.",
+    "A foreman smoked by the fence.",
+    "The warehouse on Dock Street is full."
+   ],
+   "gold": [
+    [
+     0,
+     4
+    ]
+   ],
+   "w": [
+    "empty",
+    "full"
+   ]
+  },
+  {
+   "id": "distance-1-control",
+   "category": "distance",
+   "label": "consistent",
+   "sentences": [
+    "The warehouse on Dock Street is empty.",
+    "Rain fell all morning.",
+    "Two trucks waited at the gate.",
+    "A foreman smoked by the fence.",
+    "The warehouse on Mill Lane is full."
+   ],
+   "gold": [],
+   "w": [
+    "empty",
+    "full"
+   ]
+  },
+  {
+   "id": "distance-2",
+   "category": "distance",
+   "label": "contradiction",
+   "sentences": [
+    "The bread at the corner shop is fresh.",
+    "The owner bakes before dawn.",
+    "His daughter runs the till.",
+    "They close at noon on Sundays.",
+    "The bread at the corner shop is stale."
+   ],
+   "gold": [
+    [
+     0,
+     4
+    ]
+   ],
+   "w": [
+    "fresh",
+    "stale"
+   ]
+  },
+  {
+   "id": "distance-2-control",
+   "category": "distance",
+   "label": "consistent",
+   "sentences": [
+    "The bread at the corner shop is fresh.",
+    "The owner bakes before dawn.",
+    "His daughter runs the till.",
+    "They close at noon on Sundays.",
+    "The fruit at the corner shop is stale."
+   ],
+   "gold": [],
+   "w": [
+    "fresh",
+    "stale"
+   ]
+  },
+  {
+   "id": "distance-3",
+   "category": "distance",
+   "label": "contradiction",
+   "sentences": [
+    "Our flight was early.",
+    "We had coffee at the gate.",
+    "The children watched the planes.",
+    "A storm passed to the north.",
+    "Our flight was late."
+   ],
+   "gold": [
+    [
+     0,
+     4
+    ]
+   ],
+   "w": [
+    "early",
+    "late"
+   ]
+  },
+  {
+   "id": "distance-3-control",
+   "category": "distance",
+   "label": "consistent",
+   "sentences": [
+    "Our flight was early.",
+    "We had coffee at the gate.",
+    "The children watched the planes.",
+    "A storm passed to the north.",
+    "Our luggage was late."
+   ],
+   "gold": [],
+   "w": [
+    "early",
+    "late"
+   ]
+  },
+  {
+   "id": "distance-4",
+   "category": "distance",
+   "label": "contradiction",
+   "sentences": [
+    "The mayor is popular.",
+    "The town has four thousand residents.",
+    "Its main industry is fishing.",
+    "The harbour was rebuilt in 2010.",
+    "The mayor is unpopular."
+   ],
+   "gold": [
+    [
+     0,
+     4
+    ]
+   ],
+   "w": [
+    "popular",
+    "unpopular"
+   ]
+  },
+  {
+   "id": "distance-4-control",
+   "category": "distance",
+   "label": "consistent",
+   "sentences": [
+    "The mayor is popular.",
+    "The town has four thousand residents.",
+    "Its main industry is fishing.",
+    "The harbour was rebuilt in 2010.",
+    "The harbour tax is unpopular."
+   ],
+   "gold": [],
+   "w": [
+    "popular",
+    "unpopular"
+   ]
+  },
+  {
+   "id": "distance-5",
+   "category": "distance",
+   "label": "contradiction",
+   "sentences": [
+    "The exam was simple.",
+    "It lasted two hours.",
+    "Students sat in the main hall.",
+    "Calculators were allowed.",
+    "The exam was complicated."
+   ],
+   "gold": [
+    [
+     0,
+     4
+    ]
+   ],
+   "w": [
+    "simple",
+    "complicated"
+   ]
+  },
+  {
+   "id": "distance-5-control",
+   "category": "distance",
+   "label": "consistent",
+   "sentences": [
+    "The exam was simple.",
+    "It lasted two hours.",
+    "Students sat in the main hall.",
+    "Calculators were allowed.",
+    "The marking scheme was complicated."
+   ],
+   "gold": [],
+   "w": [
+    "simple",
+    "complicated"
+   ]
+  },
+  {
+   "id": "distance-6",
+   "category": "distance",
+   "label": "contradiction",
+   "sentences": [
+    "The cellar is dry.",
+    "Wine is stored along the north wall.",
+    "The stairs are steep.",
+    "A single bulb lights the room.",
+    "The cellar is damp."
+   ],
+   "gold": [
+    [
+     0,
+     4
+    ]
+   ],
+   "w": [
+    "dry",
+    "damp"
+   ]
+  },
+  {
+   "id": "distance-6-control",
+   "category": "distance",
+   "label": "consistent",
+   "sentences": [
+    "The cellar is dry.",
+    "Wine is stored along the north wall.",
+    "The stairs are steep.",
+    "A single bulb lights the room.",
+    "The attic is damp."
+   ],
+   "gold": [],
+   "w": [
+    "dry",
+    "damp"
+   ]
+  },
+  {
+   "id": "paraphrase-1",
+   "category": "paraphrase",
+   "label": "contradiction",
+   "sentences": [
+    "The car was fast.",
+    "Mechanics praised the engine.",
+    "The vehicle was slow."
+   ],
+   "gold": [
+    [
+     0,
+     2
+    ]
+   ],
+   "w": [
+    "fast",
+    "slow"
+   ]
+  },
+  {
+   "id": "paraphrase-1-control",
+   "category": "paraphrase",
+   "label": "consistent",
+   "sentences": [
+    "The car was fast.",
+    "Mechanics praised the engine.",
+    "The tow truck was slow."
+   ],
+   "gold": [],
+   "w": [
+    "fast",
+    "slow"
+   ]
+  },
+  {
+   "id": "paraphrase-2",
+   "category": "paraphrase",
+   "label": "contradiction",
+   "sentences": [
+    "The doctor was polite to everyone.",
+    "The physician was rude to everyone."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": [
+    "polite",
+    "rude"
+   ]
+  },
+  {
+   "id": "paraphrase-2-control",
+   "category": "paraphrase",
+   "label": "consistent",
+   "sentences": [
+    "The doctor was polite to everyone.",
+    "The receptionist was rude to everyone."
+   ],
+   "gold": [],
+   "w": [
+    "polite",
+    "rude"
+   ]
+  },
+  {
+   "id": "paraphrase-3",
+   "category": "paraphrase",
+   "label": "contradiction",
+   "sentences": [
+    "The film was thrilling.",
+    "Critics agreed that the movie was boring."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": [
+    "thrilling",
+    "boring"
+   ]
+  },
+  {
+   "id": "paraphrase-3-control",
+   "category": "paraphrase",
+   "label": "consistent",
+   "sentences": [
+    "The film was thrilling.",
+    "Critics agreed that the trailer was boring."
+   ],
+   "gold": [],
+   "w": [
+    "thrilling",
+    "boring"
+   ]
+  },
+  {
+   "id": "paraphrase-4",
+   "category": "paraphrase",
+   "label": "contradiction",
+   "sentences": [
+    "The house is spacious.",
+    "The home is cramped."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": [
+    "spacious",
+    "cramped"
+   ]
+  },
+  {
+   "id": "paraphrase-4-control",
+   "category": "paraphrase",
+   "label": "consistent",
+   "sentences": [
+    "The house is spacious.",
+    "The garage is cramped."
+   ],
+   "gold": [],
+   "w": [
+    "spacious",
+    "cramped"
+   ]
+  },
+  {
+   "id": "paraphrase-5",
+   "category": "paraphrase",
+   "label": "contradiction",
+   "sentences": [
+    "The kids were awake at midnight.",
+    "The children were asleep at midnight."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": [
+    "awake",
+    "asleep"
+   ]
+  },
+  {
+   "id": "paraphrase-5-control",
+   "category": "paraphrase",
+   "label": "consistent",
+   "sentences": [
+    "The kids were awake at midnight.",
+    "The parents were asleep at midnight."
+   ],
+   "gold": [],
+   "w": [
+    "awake",
+    "asleep"
+   ]
+  },
+  {
+   "id": "paraphrase-6",
+   "category": "paraphrase",
+   "label": "contradiction",
+   "sentences": [
+    "The road to the village is smooth.",
+    "The street to the village is bumpy."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": [
+    "smooth",
+    "bumpy"
+   ]
+  },
+  {
+   "id": "paraphrase-6-control",
+   "category": "paraphrase",
+   "label": "consistent",
+   "sentences": [
+    "The road to the village is smooth.",
+    "The track to the quarry is bumpy."
+   ],
+   "gold": [],
+   "w": [
+    "smooth",
+    "bumpy"
+   ]
+  },
+  {
+   "id": "verb-1",
+   "category": "verb",
+   "label": "contradiction",
+   "sentences": [
+    "The team won the final.",
+    "The team lost the final."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": [
+    "won",
+    "lost"
+   ]
+  },
+  {
+   "id": "verb-1-control",
+   "category": "verb",
+   "label": "consistent",
+   "sentences": [
+    "The team won the final.",
+    "The visitors lost the final."
+   ],
+   "gold": [],
+   "w": [
+    "won",
+    "lost"
+   ]
+  },
+  {
+   "id": "verb-2",
+   "category": "verb",
+   "label": "contradiction",
+   "sentences": [
+    "The board approved the merger.",
+    "The board rejected the merger."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": [
+    "approved",
+    "rejected"
+   ]
+  },
+  {
+   "id": "verb-2-control",
+   "category": "verb",
+   "label": "consistent",
+   "sentences": [
+    "The board approved the merger.",
+    "The board rejected the bonus plan."
+   ],
+   "gold": [],
+   "w": [
+    "approved",
+    "rejected"
+   ]
+  },
+  {
+   "id": "verb-3",
+   "category": "verb",
+   "label": "contradiction",
+   "sentences": [
+    "Prices rose in March.",
+    "Prices fell in March."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": [
+    "rose",
+    "fell"
+   ]
+  },
+  {
+   "id": "verb-3-control",
+   "category": "verb",
+   "label": "consistent",
+   "sentences": [
+    "Prices rose in March.",
+    "Prices fell in April."
+   ],
+   "gold": [],
+   "w": [
+    "rose",
+    "fell"
+   ]
+  },
+  {
+   "id": "verb-4",
+   "category": "verb",
+   "label": "contradiction",
+   "sentences": [
+    "Helen accepted the job offer.",
+    "Helen declined the job offer."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": [
+    "accepted",
+    "declined"
+   ]
+  },
+  {
+   "id": "verb-4-control",
+   "category": "verb",
+   "label": "consistent",
+   "sentences": [
+    "Helen accepted the job offer.",
+    "Helen declined the dinner invitation."
+   ],
+   "gold": [],
+   "w": [
+    "accepted",
+    "declined"
+   ]
+  },
+  {
+   "id": "verb-5",
+   "category": "verb",
+   "label": "contradiction",
+   "sentences": [
+    "The driver remembered the address.",
+    "The driver forgot the address."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": [
+    "remembered",
+    "forgot"
+   ]
+  },
+  {
+   "id": "verb-5-control",
+   "category": "verb",
+   "label": "consistent",
+   "sentences": [
+    "The driver remembered the address.",
+    "The driver forgot the keys."
+   ],
+   "gold": [],
+   "w": [
+    "remembered",
+    "forgot"
+   ]
+  },
+  {
+   "id": "verb-6",
+   "category": "verb",
+   "label": "contradiction",
+   "sentences": [
+    "The council increased the parking fees.",
+    "The council reduced the parking fees."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": [
+    "increased",
+    "reduced"
+   ]
+  },
+  {
+   "id": "verb-6-control",
+   "category": "verb",
+   "label": "consistent",
+   "sentences": [
+    "The council increased the parking fees.",
+    "The council reduced the library hours."
+   ],
+   "gold": [],
+   "w": [
+    "increased",
+    "reduced"
+   ]
+  },
+  {
+   "id": "numeric-1",
+   "category": "numeric",
+   "label": "contradiction",
+   "sentences": [
+    "The village has three schools.",
+    "The village has five schools."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": null
+  },
+  {
+   "id": "numeric-1-control",
+   "category": "numeric",
+   "label": "consistent",
+   "sentences": [
+    "The village has three schools.",
+    "The village has five churches."
+   ],
+   "gold": [],
+   "w": null
+  },
+  {
+   "id": "numeric-2",
+   "category": "numeric",
+   "label": "contradiction",
+   "sentences": [
+    "The meeting started at nine.",
+    "The meeting started at eleven."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": null
+  },
+  {
+   "id": "numeric-2-control",
+   "category": "numeric",
+   "label": "consistent",
+   "sentences": [
+    "The meeting started at nine.",
+    "The meeting ended at eleven."
+   ],
+   "gold": [],
+   "w": null
+  },
+  {
+   "id": "numeric-3",
+   "category": "numeric",
+   "label": "contradiction",
+   "sentences": [
+    "Tom is forty years old.",
+    "Tom is twenty-five years old."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": null
+  },
+  {
+   "id": "numeric-3-control",
+   "category": "numeric",
+   "label": "consistent",
+   "sentences": [
+    "Tom is forty years old.",
+    "His niece is twenty-five years old."
+   ],
+   "gold": [],
+   "w": null
+  },
+  {
+   "id": "numeric-4",
+   "category": "numeric",
+   "label": "contradiction",
+   "sentences": [
+    "The tower is ninety metres tall.",
+    "The tower is sixty metres tall."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": null
+  },
+  {
+   "id": "numeric-4-control",
+   "category": "numeric",
+   "label": "consistent",
+   "sentences": [
+    "The tower is ninety metres tall.",
+    "The chimney is sixty metres tall."
+   ],
+   "gold": [],
+   "w": null
+  },
+  {
+   "id": "numeric-5",
+   "category": "numeric",
+   "label": "contradiction",
+   "sentences": [
+    "Ingrid was born in 1980.",
+    "Ingrid was born in 1975."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": null
+  },
+  {
+   "id": "numeric-5-control",
+   "category": "numeric",
+   "label": "consistent",
+   "sentences": [
+    "Ingrid was born in 1980.",
+    "Her brother was born in 1975."
+   ],
+   "gold": [],
+   "w": null
+  },
+  {
+   "id": "numeric-6",
+   "category": "numeric",
+   "label": "contradiction",
+   "sentences": [
+    "The ticket cost ten dollars.",
+    "The ticket cost thirty dollars."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": null
+  },
+  {
+   "id": "numeric-6-control",
+   "category": "numeric",
+   "label": "consistent",
+   "sentences": [
+    "The ticket cost ten dollars.",
+    "The meal cost thirty dollars."
+   ],
+   "gold": [],
+   "w": null
+  },
+  {
+   "id": "world-1",
+   "category": "world",
+   "label": "contradiction",
+   "sentences": [
+    "Peter has never left Ohio.",
+    "Peter spent last summer in Paris."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": null
+  },
+  {
+   "id": "world-1-control",
+   "category": "world",
+   "label": "consistent",
+   "sentences": [
+    "Peter has never left Ohio.",
+    "His cousin spent last summer in Paris."
+   ],
+   "gold": [],
+   "w": null
+  },
+  {
+   "id": "world-2",
+   "category": "world",
+   "label": "contradiction",
+   "sentences": [
+    "The lake is frozen solid.",
+    "Children are swimming in the lake."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": null
+  },
+  {
+   "id": "world-2-control",
+   "category": "world",
+   "label": "consistent",
+   "sentences": [
+    "The lake is frozen solid.",
+    "Children are swimming in the indoor pool."
+   ],
+   "gold": [],
+   "w": null
+  },
+  {
+   "id": "world-3",
+   "category": "world",
+   "label": "contradiction",
+   "sentences": [
+    "Lena is an only child.",
+    "Her brother drove her to school."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": null
+  },
+  {
+   "id": "world-3-control",
+   "category": "world",
+   "label": "consistent",
+   "sentences": [
+    "Lena is an only child.",
+    "Her neighbour drove her to school."
+   ],
+   "gold": [],
+   "w": null
+  },
+  {
+   "id": "world-4",
+   "category": "world",
+   "label": "contradiction",
+   "sentences": [
+    "The shop sells only books.",
+    "I bought a bicycle at the shop."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": null
+  },
+  {
+   "id": "world-4-control",
+   "category": "world",
+   "label": "consistent",
+   "sentences": [
+    "The shop sells only books.",
+    "I bought a novel at the shop."
+   ],
+   "gold": [],
+   "w": null
+  },
+  {
+   "id": "world-5",
+   "category": "world",
+   "label": "contradiction",
+   "sentences": [
+    "Mark is blind.",
+    "Mark read the street sign from across the road."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": null
+  },
+  {
+   "id": "world-5-control",
+   "category": "world",
+   "label": "consistent",
+   "sentences": [
+    "Mark is blind.",
+    "Mark heard the siren from across the road."
+   ],
+   "gold": [],
+   "w": null
+  },
+  {
+   "id": "world-6",
+   "category": "world",
+   "label": "contradiction",
+   "sentences": [
+    "The power was out all night.",
+    "The street lamps shone until dawn."
+   ],
+   "gold": [
+    [
+     0,
+     1
+    ]
+   ],
+   "w": null
+  },
+  {
+   "id": "world-6-control",
+   "category": "world",
+   "label": "consistent",
+   "sentences": [
+    "The power was out all night.",
+    "The stars shone until dawn."
+   ],
+   "gold": [],
+   "w": null
+  },
+  {
+   "id": "multi-1",
+   "category": "multi",
+   "label": "contradiction",
+   "sentences": [
+    "The hotel room was clean.",
+    "The bed was soft.",
+    "Another guest said the room was dirty.",
+    "She also said the bed was hard."
+   ],
+   "gold": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "w": [
+    "clean",
+    "dirty"
+   ]
+  },
+  {
+   "id": "multi-1-control",
+   "category": "multi",
+   "label": "consistent",
+   "sentences": [
+    "The hotel room was clean.",
+    "The bed was soft.",
+    "Another guest said the lobby was dirty.",
+    "She also said the chairs were hard."
+   ],
+   "gold": [],
+   "w": [
+    "clean",
+    "dirty"
+   ]
+  },
+  {
+   "id": "multi-2",
+   "category": "multi",
+   "label": "contradiction",
+   "sentences": [
+    "The laptop is light.",
+    "Its battery is reliable.",
+    "The laptop is heavy.",
+    "Its battery is unreliable."
+   ],
+   "gold": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "w": [
+    "light",
+    "heavy"
+   ]
+  },
+  {
+   "id": "multi-2-control",
+   "category": "multi",
+   "label": "consistent",
+   "sentences": [
+    "The laptop is light.",
+    "Its battery is reliable.",
+    "The charger is heavy.",
+    "Its cable is unreliable."
+   ],
+   "gold": [],
+   "w": [
+    "light",
+    "heavy"
+   ]
+  },
+  {
+   "id": "multi-3",
+   "category": "multi",
+   "label": "contradiction",
+   "sentences": [
+    "The beach was empty.",
+    "The water was warm.",
+    "Tourists said the beach was packed.",
+    "They said the water was freezing."
+   ],
+   "gold": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "w": [
+    "empty",
+    "packed"
+   ]
+  },
+  {
+   "id": "multi-3-control",
+   "category": "multi",
+   "label": "consistent",
+   "sentences": [
+    "The beach was empty.",
+    "The water was warm.",
+    "Tourists said the promenade was packed.",
+    "They said the wind was freezing."
+   ],
+   "gold": [],
+   "w": [
+    "empty",
+    "packed"
+   ]
+  },
+  {
+   "id": "multi-4",
+   "category": "multi",
+   "label": "contradiction",
+   "sentences": [
+    "The manager is friendly.",
+    "The office is tidy.",
+    "The manager is hostile.",
+    "The office is messy."
+   ],
+   "gold": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "w": [
+    "friendly",
+    "hostile"
+   ]
+  },
+  {
+   "id": "multi-4-control",
+   "category": "multi",
+   "label": "consistent",
+   "sentences": [
+    "The manager is friendly.",
+    "The office is tidy.",
+    "The owner is hostile.",
+    "The storeroom is messy."
+   ],
+   "gold": [],
+   "w": [
+    "friendly",
+    "hostile"
+   ]
+  },
+  {
+   "id": "multi-5",
+   "category": "multi",
+   "label": "contradiction",
+   "sentences": [
+    "The train was punctual.",
+    "The seats were comfortable.",
+    "The train was delayed.",
+    "The seats were uncomfortable."
+   ],
+   "gold": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "w": [
+    "punctual",
+    "delayed"
+   ]
+  },
+  {
+   "id": "multi-5-control",
+   "category": "multi",
+   "label": "consistent",
+   "sentences": [
+    "The train was punctual.",
+    "The seats were comfortable.",
+    "The connecting bus was delayed.",
+    "The benches were uncomfortable."
+   ],
+   "gold": [],
+   "w": [
+    "punctual",
+    "delayed"
+   ]
+  },
+  {
+   "id": "multi-6",
+   "category": "multi",
+   "label": "contradiction",
+   "sentences": [
+    "The garden is sunny.",
+    "The soil is wet.",
+    "The garden is shady.",
+    "The soil is dry."
+   ],
+   "gold": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "w": [
+    "sunny",
+    "shady"
+   ]
+  },
+  {
+   "id": "multi-6-control",
+   "category": "multi",
+   "label": "consistent",
+   "sentences": [
+    "The garden is sunny.",
+    "The soil is wet.",
+    "The courtyard is shady.",
+    "The gravel is dry."
+   ],
+   "gold": [],
+   "w": [
+    "sunny",
+    "shady"
+   ]
+  }
+ ]
+}

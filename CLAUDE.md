@@ -18,7 +18,19 @@ modules in Node. See README.MD for the methods and their calibration.
 - The model must match the weights: `W.model`, `W.dtype` and `W.pooling`
   in the weights file drive both the page and the CLI.
 
-Verify with `npm test` (downloads the model on first run). Last verified: 2026-12-03.
+- `lib/` is the library other projects use: `lib/core.js` (the API:
+  `createDetector` → `detect`, `detectAcross`, `compare`), `lib/index.js`
+  (Node entry), `lib/index.d.ts`. `standalone/contradection.mjs` is the same
+  thing as one generated file (`npm run build`); `npm test` fails when it is
+  out of date. dyjux vendors that file (`apps/web-vite/src/lib/contradection/`).
+- `benchmark/cases.js` (120 passages) and `benchmark/run.mjs` (`npm run
+  bench`, writes `benchmark/results.json`, also downloads an NLI baseline
+  model, ~90 MB). After changing a method or the weights, re-run it, update
+  the tables in README.MD, and copy `results.json` to the pages that show it:
+  contradection-site `data/benchmark.json` and machinalearning
+  `src/content/contradection-benchmark.json`.
+
+Verify with `npm test` (downloads the model on first run). Last verified: 2026-12-05.
 
 contradection.com is a Netlify site that builds on push to `main`;
 `netlify.toml` copies `index.html` and `src/` to `dist/` and publishes that.
